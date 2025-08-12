@@ -1,0 +1,73 @@
+<div>
+    <label for="team_id" class="block text-sm font-medium text-gray-700">
+        Team
+    </label>
+    <div class="flex space-x-2">
+        <select id="team_id" 
+                name="team_id"
+                class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+            <option value="">Select team...</option>
+            {% for team in teams %}
+            <option value="{{ team.id }}" {{ 'selected' if selected_id == team.id }}>{{ team.name }}</option>
+            {% endfor %}
+        </select>
+        {% if current_user.has_permission('master_add') %}
+        <button type="button" 
+                class="mt-1 px-3 py-2 text-sm bg-green-600 text-white rounded-md hover:bg-green-700"
+                onclick="showAddTeam()">
+            Add
+        </button>
+        {% endif %}
+    </div>
+    
+    {% if current_user.has_permission('master_add') %}
+    <div id="add-team-form" style="display: none;" class="mt-2">
+        <div class="flex space-x-2">
+            <input type="text" 
+                   id="new-team-name" 
+                   placeholder="Team name"
+                   class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+            <button type="button"
+                    class="px-3 py-2 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700"
+                    hx-post="/inventory/masters/team/add"
+                    hx-include="#new-team-name"
+                    hx-target="#team-select"
+                    hx-swap="outerHTML"
+                    onclick="addTeam()">
+                Add Team
+            </button>
+            <button type="button"
+                    class="px-3 py-2 text-sm bg-gray-600 text-white rounded-md hover:bg-gray-700"
+                    onclick="hideAddTeam()">
+                Cancel
+            </button>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function showAddTeam() {
+    document.getElementById('add-team-form').style.display = 'block';
+    document.getElementById('new-team-name').focus();
+}
+
+function hideAddTeam() {
+    document.getElementById('add-team-form').style.display = 'none';
+    document.getElementById('new-team-name').value = '';
+}
+
+function addTeam() {
+    const nameInput = document.getElementById('new-team-name');
+    if (!nameInput.value.trim()) {
+        alert('Please enter a team name');
+        return;
+    }
+    
+    // The HTMX request will be triggered by the button click
+    // Reset the form after successful addition
+    setTimeout(() => {
+        hideAddTeam();
+    }, 100);
+}
+</script>

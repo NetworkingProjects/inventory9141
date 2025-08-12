@@ -1,0 +1,90 @@
+<div>
+    <label for="subcategory_id" class="block text-sm font-medium text-gray-700">
+        Subcategory
+    </label>
+    <div class="flex space-x-2">
+        <select id="subcategory_id" 
+                name="subcategory_id"
+                class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+            <option value="">Select subcategory...</option>
+            {% for subcategory in subcategories %}
+            <option value="{{ subcategory.id }}" {{ 'selected' if selected_id == subcategory.id }}>{{ subcategory.name }}</option>
+            {% endfor %}
+        </select>
+        {% if current_user.has_permission('master_add') %}
+        <button type="button" 
+                class="mt-1 px-3 py-2 text-sm bg-green-600 text-white rounded-md hover:bg-green-700"
+                onclick="showAddSubcategory()"
+                {% if not subcategories %}disabled{% endif %}>
+            Add
+        </button>
+        {% endif %}
+    </div>
+    
+    {% if current_user.has_permission('master_add') %}
+    <div id="add-subcategory-form" style="display: none;" class="mt-2">
+        <div class="flex space-x-2">
+            <input type="text" 
+                   id="new-subcategory-name" 
+                   placeholder="Subcategory name"
+                   class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+            <button type="button"
+                    class="px-3 py-2 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700"
+                    onclick="addSubcategory()">
+                Add Subcategory
+            </button>
+            <button type="button"
+                    class="px-3 py-2 text-sm bg-gray-600 text-white rounded-md hover:bg-gray-700"
+                    onclick="hideAddSubcategory()">
+                Cancel
+            </button>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+function showAddSubcategory() {
+    const categorySelect = document.getElementById('category_id');
+    if (!categorySelect || !categorySelect.value) {
+        alert('Please select a category first');
+        return;
+    }
+    document.getElementById('add-subcategory-form').style.display = 'block';
+    document.getElementById('new-subcategory-name').focus();
+}
+
+function hideAddSubcategory() {
+    document.getElementById('add-subcategory-form').style.display = 'none';
+    document.getElementById('new-subcategory-name').value = '';
+}
+
+function addSubcategory() {
+    const nameInput = document.getElementById('new-subcategory-name');
+    const categorySelect = document.getElementById('category_id');
+    
+    if (!nameInput.value.trim()) {
+        alert('Please enter a subcategory name');
+        return;
+    }
+    
+    if (!categorySelect.value) {
+        alert('Please select a category first');
+        return;
+    }
+    
+    // Make HTMX request
+    htmx.ajax('POST', '/inventory/masters/subcategory/add', {
+        values: {
+            name: nameInput.value.trim(),
+            category_id: categorySelect.value
+        },
+        target: '#subcategory-select',
+        swap: 'outerHTML'
+    });
+    
+    setTimeout(() => {
+        hideAddSubcategory();
+    }, 100);
+}
+</script>

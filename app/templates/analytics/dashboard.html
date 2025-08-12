@@ -11,7 +11,7 @@
     <!-- Header -->
     <div class="mb-6">
         <h1 class="text-2xl font-bold text-gray-900">Analytics Dashboard</h1>
-        <p class="text-gray-600">Comprehensive insights into your lab inventory</p>
+        <p class="text-gray-600">Comprehensive insights into your equipment inventory</p>
     </div>
 
     <!-- Quick Stats -->
@@ -33,27 +33,11 @@
                 </div>
             </div>
         </div>
+        
         <div class="bg-white overflow-hidden shadow rounded-lg">
             <div class="p-5 flex items-center">
                 <div class="flex-shrink-0">
-                    <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
-                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                        </svg>
-                    </div>
-                </div>
-                <div class="ml-5 w-0 flex-1">
-                    <dl>
-                        <dt class="text-sm font-medium text-gray-500 truncate">Available</dt>
-                        <dd class="text-lg font-medium text-gray-900" id="available-equipment">-</dd>
-                    </dl>
-                </div>
-            </div>
-        </div>
-        <div class="bg-white overflow-hidden shadow rounded-lg">
-            <div class="p-5 flex items-center">
-                <div class="flex-shrink-0">
-                    <div class="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center">
+                    <div class="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center">
                         <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
                             <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path>
                         </svg>
@@ -61,16 +45,35 @@
                 </div>
                 <div class="ml-5 w-0 flex-1">
                     <dl>
-                        <dt class="text-sm font-medium text-gray-500 truncate">In Use</dt>
-                        <dd class="text-lg font-medium text-gray-900" id="in-use-equipment">-</dd>
+                        <dt class="text-sm font-medium text-gray-500 truncate">Calibration Overdue</dt>
+                        <dd class="text-lg font-medium text-gray-900" id="calibration-overdue">-</dd>
                     </dl>
                 </div>
             </div>
         </div>
+        
         <div class="bg-white overflow-hidden shadow rounded-lg">
             <div class="p-5 flex items-center">
                 <div class="flex-shrink-0">
-                    <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center">
+                    <div class="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center">
+                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="ml-5 w-0 flex-1">
+                    <dl>
+                        <dt class="text-sm font-medium text-gray-500 truncate">Due in 30 Days</dt>
+                        <dd class="text-lg font-medium text-gray-900" id="calibration-due-30">-</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-white overflow-hidden shadow rounded-lg">
+            <div class="p-5 flex items-center">
+                <div class="flex-shrink-0">
+                    <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
                         <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
                             <path d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z"></path>
                         </svg>
@@ -78,8 +81,8 @@
                 </div>
                 <div class="ml-5 w-0 flex-1">
                     <dl>
-                        <dt class="text-sm font-medium text-gray-500 truncate">Total Value</dt>
-                        <dd class="text-lg font-medium text-gray-900" id="total-value">-</dd>
+                        <dt class="text-sm font-medium text-gray-500 truncate">CAPEX Items</dt>
+                        <dd class="text-lg font-medium text-gray-900" id="capex-items">-</dd>
                     </dl>
                 </div>
             </div>
@@ -88,19 +91,44 @@
 
     <!-- Charts Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        <!-- Utilization Chart -->
-        <div class="bg-white shadow rounded-lg p-6 flex flex-col items-center h-80">
-            <h3 class="text-lg font-medium text-gray-900 mb-4">Equipment Utilization</h3>
-            <div class="w-full h-56">
-                <canvas id="utilizationChart" class="w-full h-full"></canvas>
+        <!-- Category Distribution -->
+        <div class="bg-white shadow rounded-lg p-6">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">Equipment by Category</h3>
+            <div class="h-64">
+                <canvas id="categoryChart"></canvas>
             </div>
         </div>
-        <!-- Category Distribution -->
-        <div class="bg-white shadow rounded-lg p-6 flex flex-col items-center h-80">
-            <h3 class="text-lg font-medium text-gray-900 mb-4">Category Distribution</h3>
-            <div class="w-full h-56">
-                <canvas id="categoryChart" class="w-full h-full"></canvas>
+        
+        <!-- Vendor Distribution -->
+        <div class="bg-white shadow rounded-lg p-6">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">Top Vendors</h3>
+            <div class="h-64">
+                <canvas id="vendorChart"></canvas>
             </div>
+        </div>
+        
+        <!-- CAPEX Distribution -->
+        <div class="bg-white shadow rounded-lg p-6">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">CAPEX Distribution</h3>
+            <div class="h-64">
+                <canvas id="capexChart"></canvas>
+            </div>
+        </div>
+        
+        <!-- Location Distribution -->
+        <div class="bg-white shadow rounded-lg p-6">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">Top Locations</h3>
+            <div class="h-64">
+                <canvas id="locationChart"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Team Distribution -->
+    <div class="bg-white shadow rounded-lg p-6 mb-8">
+        <h3 class="text-lg font-medium text-gray-900 mb-4">Equipment by Team</h3>
+        <div class="h-64">
+            <canvas id="teamChart"></canvas>
         </div>
     </div>
 </div>
@@ -108,59 +136,122 @@
 
 {% block extra_js %}
 <script>
-let utilizationChart, categoryChart;
+let categoryChart, vendorChart, capexChart, locationChart, teamChart;
 
 // Load dashboard data
 async function loadDashboardData() {
     try {
-        // Fetch stats
-        const statsResponse = await fetch('/api/stats');
+        // Fetch basic stats
+        const statsResponse = await fetch('/analytics/api/stats');
         const stats = await statsResponse.json();
-        // Adjust for your backend keys here:
-        document.getElementById('total-equipment').textContent = stats.total_equipment ?? "-";
-        // If available is missing, calculate it
-        document.getElementById('available-equipment').textContent =
-            stats.available !== undefined
-            ? stats.available
-            : (stats.total_equipment && stats.in_use !== undefined)
-                ? (stats.total_equipment - stats.in_use)
-                : "-";
-        document.getElementById('in-use-equipment').textContent = stats.in_use ?? "-";
-
-        // Fetch valuation data
-        const valuationResponse = await fetch('/analytics/api/valuation');
-        const valuation = await valuationResponse.json();
-        document.getElementById('total-value').textContent =
-            valuation.total_current_value !== undefined
-            ? '₹' + Number(valuation.total_current_value).toLocaleString()
-            : "-";
-
-        // Create/destroy charts
-        createUtilizationChart(stats);
-        createCategoryChart(stats.categories ?? {});
-
+        
+        document.getElementById('total-equipment').textContent = stats.total_equipment || 0;
+        document.getElementById('capex-items').textContent = stats.capex_distribution?.y || 0;
+        
+        // Fetch calibration data
+        const calibrationResponse = await fetch('/analytics/api/calibration-due');
+        const calibration = await calibrationResponse.json();
+        
+        document.getElementById('calibration-overdue').textContent = calibration.overdue || 0;
+        document.getElementById('calibration-due-30').textContent = calibration.due_30_days || 0;
+        
+        // Create charts
+        await createCategoryChart();
+        await createVendorChart();
+        await createCapexChart(stats.capex_distribution);
+        await createLocationChart();
+        await createTeamChart();
+        
     } catch (error) {
         console.error('Error loading dashboard data:', error);
     }
 }
 
-function createUtilizationChart(stats) {
-    if (utilizationChart) utilizationChart.destroy();
-    const ctx = document.getElementById('utilizationChart').getContext('2d');
-    utilizationChart = new Chart(ctx, {
+async function createCategoryChart() {
+    const response = await fetch('/analytics/api/category-distribution');
+    const data = await response.json();
+    
+    if (categoryChart) categoryChart.destroy();
+    const ctx = document.getElementById('categoryChart').getContext('2d');
+    categoryChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: data.map(item => item.category),
+            datasets: [{
+                label: 'Equipment Count',
+                data: data.map(item => item.count),
+                backgroundColor: '#3B82F6',
+                borderColor: '#1D4ED8',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true } },
+            plugins: { legend: { display: false } }
+        }
+    });
+}
+
+async function createVendorChart() {
+    const response = await fetch('/analytics/api/vendor-distribution');
+    const data = await response.json();
+    
+    if (vendorChart) vendorChart.destroy();
+    const ctx = document.getElementById('vendorChart').getContext('2d');
+    vendorChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: data.map(item => item.vendor),
+            datasets: [{
+                label: 'Equipment Count',
+                data: data.map(item => item.count),
+                backgroundColor: '#10B981',
+                borderColor: '#059669',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true } },
+            plugins: { legend: { display: false } }
+        }
+    });
+}
+
+function createCapexChart(capexData) {
+    if (capexChart) capexChart.destroy();
+    const ctx = document.getElementById('capexChart').getContext('2d');
+    
+    const labels = [];
+    const data = [];
+    const colors = [];
+    
+    if (capexData.y) {
+        labels.push('Yes');
+        data.push(capexData.y);
+        colors.push('#EF4444');
+    }
+    if (capexData.n) {
+        labels.push('No');
+        data.push(capexData.n);
+        colors.push('#10B981');
+    }
+    if (capexData.na) {
+        labels.push('N/A');
+        data.push(capexData.na);
+        colors.push('#6B7280');
+    }
+    
+    capexChart = new Chart(ctx, {
         type: 'doughnut',
         data: {
-            labels: ['Available', 'In Use', 'Maintenance'],
+            labels: labels,
             datasets: [{
-                data: [
-                    stats.available !== undefined
-                        ? stats.available
-                        : (stats.total_equipment && stats.in_use !== undefined
-                            ? stats.total_equipment - stats.in_use : 0),
-                    stats.in_use ?? 0,
-                    stats.maintenance ?? 0
-                ],
-                backgroundColor: ['#10B981', '#3B82F6', '#F59E0B'],
+                data: data,
+                backgroundColor: colors,
                 borderWidth: 2,
                 borderColor: '#ffffff'
             }]
@@ -175,20 +266,48 @@ function createUtilizationChart(stats) {
     });
 }
 
-function createCategoryChart(categories) {
-    if (categoryChart) categoryChart.destroy();
-    const ctx = document.getElementById('categoryChart').getContext('2d');
-    const labels = Object.keys(categories);
-    const data = Object.values(categories);
-    categoryChart = new Chart(ctx, {
+async function createLocationChart() {
+    const response = await fetch('/analytics/api/location-distribution');
+    const data = await response.json();
+    
+    if (locationChart) locationChart.destroy();
+    const ctx = document.getElementById('locationChart').getContext('2d');
+    locationChart = new Chart(ctx, {
         type: 'bar',
         data: {
-            labels: labels,
+            labels: data.map(item => item.location),
             datasets: [{
                 label: 'Equipment Count',
-                data: data,
-                backgroundColor: '#3B82F6',
-                borderColor: '#1D4ED8',
+                data: data.map(item => item.count),
+                backgroundColor: '#8B5CF6',
+                borderColor: '#7C3AED',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true } },
+            plugins: { legend: { display: false } }
+        }
+    });
+}
+
+async function createTeamChart() {
+    const response = await fetch('/analytics/api/team-distribution');
+    const data = await response.json();
+    
+    if (teamChart) teamChart.destroy();
+    const ctx = document.getElementById('teamChart').getContext('2d');
+    teamChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: data.map(item => item.team),
+            datasets: [{
+                label: 'Equipment Count',
+                data: data.map(item => item.count),
+                backgroundColor: '#F59E0B',
+                borderColor: '#D97706',
                 borderWidth: 1
             }]
         },
